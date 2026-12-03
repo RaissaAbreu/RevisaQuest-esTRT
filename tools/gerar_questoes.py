@@ -37,6 +37,7 @@ ORDEM_MATERIAS = [
     "Direito Civil",
     "Direito Processual Civil",
     "Direitos Humanos",
+    "Noções de Legislação",
 ]
 
 RE_RODAPE = re.compile(r"^\s*\d+\s+questões C/E\s+·.*·\s*\d+\s*$")
@@ -80,12 +81,30 @@ def ler_pdf(caminho: Path) -> str:
     return r.stdout
 
 
+def ler_docx(caminho: Path) -> str:
+    """Texto de um .docx (Word), um parágrafo por linha."""
+    import html
+    import zipfile
+    with zipfile.ZipFile(caminho) as z:
+        xml = z.read("word/document.xml").decode("utf-8")
+    linhas = []
+    for p in re.findall(r"<w:p[ >].*?</w:p>|<w:p/>", xml, re.S):
+        partes = re.findall(r"<w:t(?: [^>]*)?>([^<]*)</w:t>|<w:(tab|br|cr)\b[^>]*/>", p)
+        texto = "".join(t if t else (" " if tag == "tab" else "\n") for t, tag in partes)
+        linhas.extend(html.unescape(texto).split("\n"))
+    return "\n".join(linhas)
+
+
+def ler_texto(caminho: Path) -> str:
+    return ler_docx(caminho) if caminho.suffix.lower() == ".docx" else ler_pdf(caminho)
+
+
 class ErroFormato(Exception):
     pass
 
 
 def analisar(caminho: Path):
-    linhas = [l.replace("\f", "") for l in ler_pdf(caminho).splitlines()]
+    linhas = [l.replace("\f", "") for l in ler_texto(caminho).splitlines()]
     linhas = [l for l in linhas if not RE_RODAPE.match(l)]
 
     nao_vazias = [l.strip() for l in linhas if l.strip()]
@@ -201,9 +220,9 @@ def analisar(caminho: Path):
 
 
 def main():
-    pdfs = sorted(PASTA_PDFS.glob("*.pdf"))
+    pdfs = sorted(f for f in PASTA_PDFS.iterdir() if f.suffix.lower() in (".pdf", ".docx") and not f.name.startswith("~$"))
     if not pdfs:
-        sys.exit(f"Nenhum PDF em {PASTA_PDFS}")
+        sys.exit(f"Nenhum PDF ou DOCX em {PASTA_PDFS}")
 
     materias = {}
     todas = []

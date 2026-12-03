@@ -50,8 +50,8 @@ class CapturasTest {
     fun percorrerTelas() {
         val repo = (regra.activity.application as QuestoesApp).repo
         val base = runBlocking { repo.carregarBase() }
-        assertEquals(3500, base.questoes.size)
-        assertEquals(7, base.materias.size)
+        assertEquals(4000, base.questoes.size)
+        assertEquals(8, base.materias.size)
         assertEquals(base.questoes.size, base.questoes.map { it.id }.toSet().size)
         assertTrue(base.questoes.all { it.incidencia in 1..4 && it.enunciado.isNotBlank() && it.comentario.isNotBlank() })
 

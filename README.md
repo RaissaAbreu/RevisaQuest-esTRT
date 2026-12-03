@@ -14,7 +14,7 @@ App Android pessoal de resolução de questões **Certo ou Errado** para o concu
 
 ## Funcionalidades
 
-- **3.500 questões** em 7 matérias, lidas dos PDFs de `dados/pdfs/`.
+- **4.000 questões** em 8 matérias (incluindo Noções de Legislação), lidas dos arquivos PDF ou Word (.docx) de `dados/pdfs/`.
 - **Incidência do assunto** em cada questão: Altíssima, Alta, Média ou Baixa.
 - **Responder Certo ou Errado**: o app mostra na hora se você **acertou ou errou** e, logo abaixo, o **gabarito comentado**.
 - **Anotações** em cada questão (várias, com editar e apagar). A busca também procura nelas.
@@ -38,11 +38,11 @@ App Android pessoal de resolução de questões **Certo ou Errado** para o concu
 
 ## Acrescentar mais questões
 
-1. Envie o PDF novo para a pasta `dados/pdfs/` (no GitHub: **Add file → Upload files → Commit changes**).
-2. O GitHub lê os PDFs, monta a base e publica um APK novo em [Releases](../../releases) em poucos minutos.
+1. Envie o PDF ou o Word (.docx) novo para a pasta `dados/pdfs/` (no GitHub: **Add file → Upload files → Commit changes**).
+2. O GitHub lê os arquivos, monta a base e publica um APK novo em [Releases](../../releases) em poucos minutos.
 3. Instale o APK novo por cima do antigo.
 
-O PDF precisa seguir o mesmo formato dos atuais:
+O arquivo precisa seguir o mesmo formato dos atuais:
 
 - na 2ª linha, `<Matéria> · ...`;
 - títulos `Incidência Altíssima|Alta|Média|Baixa` e `Ponto N. <assunto>`;
@@ -83,7 +83,7 @@ service cloud.firestore {
 
 Kotlin + Jetpack Compose + Room.
 
-- `python3 tools/gerar_questoes.py` gera `app/src/main/assets/questoes.json` a partir dos PDFs. Precisa do `pdftotext` (pacote `poppler-utils`).
+- `python3 tools/gerar_questoes.py` gera `app/src/main/assets/questoes.json` a partir dos PDFs e .docx. Para PDF, precisa do `pdftotext` (pacote `poppler-utils`).
 - `./gradlew assembleDebug` gera um APK de teste.
 - `./gradlew testDebugUnitTest` roda os testes: base de questões, caderno de erros, atualização do banco sem perder progresso, sincronização entre dois aparelhos, e o percurso pelas telas (que salva as capturas em `docs/capturas/`).
 
