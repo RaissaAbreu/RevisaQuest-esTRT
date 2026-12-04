@@ -26,6 +26,7 @@ App Android pessoal de resolução de questões **Certo ou Errado** para o concu
   - "assuntos para reforçar": os pontos em que você mais erra.
 - **Favoritos**, **metas** diária e semanal, **lembretes** com horários e dias da semana.
 - **Contagem regressiva** para a prova.
+- **Tamanho das letras** (pequena, média, grande, extragrande), em Ajustes.
 - **Tema claro/escuro** e cores pastel: rosa bebê, azul bebê, verde-água e roxo claro.
 - **Sincronização entre aparelhos** (celular e tablet) com a conta Google: respostas, anotações, favoritos e ajustes (metas, tema, cor, embaralhar). Notificações e lembretes ficam em cada aparelho.
 - Funciona **offline**: sem internet, as alterações ficam guardadas e sobem quando a conexão voltar. Seu progresso também entra no backup automático do Android.

@@ -18,6 +18,7 @@ import app.revisaquestoes.data.Repositorio
 import app.revisaquestoes.data.Resposta
 import app.revisaquestoes.data.Situacao
 import app.revisaquestoes.data.Tema
+import app.revisaquestoes.data.TamanhoFonte
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import kotlinx.coroutines.flow.first
@@ -174,6 +175,11 @@ class CapturasTest {
         regra.onNodeWithText("Ajustes").performClick()
         esperar("Aparência")
         foto("11-ajustes")
+        rolarAte("Extragrande")
+        regra.onNodeWithText("Extragrande").performClick()
+        regra.waitUntil(5000) { runBlocking { repo.ajustes.first().fonte } == TamanhoFonte.EXTRAGRANDE }
+        foto("11b-ajustes-fonte")
+        runBlocking { repo.salvarAjustes(repo.ajustes.first().copy(fonte = TamanhoFonte.MEDIA)) }
 
         runBlocking { repo.salvarAjustes(repo.ajustes.first().copy(tema = Tema.ESCURO, cor = CorTema.ROXO)) }
         regra.onNodeWithText("Início").performClick()
@@ -186,5 +192,8 @@ class CapturasTest {
         regra.onNodeWithText("Certo").performClick()
         esperar("Gabarito comentado")
         foto("13-questao-escuro")
+
+        runBlocking { repo.salvarAjustes(repo.ajustes.first().copy(tema = Tema.CLARO, cor = CorTema.ROSA, fonte = TamanhoFonte.EXTRAGRANDE)) }
+        foto("14-questao-fonte-extragrande")
     }
 }

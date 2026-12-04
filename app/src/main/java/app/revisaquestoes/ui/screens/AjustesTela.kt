@@ -64,6 +64,7 @@ import app.revisaquestoes.data.Analise
 import app.revisaquestoes.data.CorTema
 import app.revisaquestoes.data.Lembrete
 import app.revisaquestoes.data.Tema
+import app.revisaquestoes.data.TamanhoFonte
 import app.revisaquestoes.notify.Lembretes
 import app.revisaquestoes.ui.LocalRepo
 import app.revisaquestoes.ui.TituloSecao
@@ -127,6 +128,21 @@ fun AjustesTela() {
                             Text(c.rotulo, style = MaterialTheme.typography.labelSmall)
                         }
                     }
+                }
+            }
+
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Tamanho das letras", style = MaterialTheme.typography.titleSmall)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TamanhoFonte.entries.forEach { f ->
+                            FilterChip(selected = a.fonte == f, onClick = { salvar(a.copy(fonte = f)) }, label = { Text(f.rotulo) })
+                        }
+                    }
+                    Text(
+                        "Vale para todas as telas. Fica guardado em cada aparelho: o tablet e o celular podem usar tamanhos diferentes.",
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
 

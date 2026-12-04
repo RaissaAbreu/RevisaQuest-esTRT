@@ -12,6 +12,9 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import app.revisaquestoes.data.CorTema
 import app.revisaquestoes.data.Tema
+import app.revisaquestoes.data.TamanhoFonte
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 
 /** Tons pastel do app. */
 object Pastel {
@@ -154,15 +157,20 @@ private fun Color.compositeOver(fundo: Color): Color {
 }
 
 @Composable
-fun RevisaTheme(tema: Tema, cor: CorTema, content: @Composable () -> Unit) {
+fun RevisaTheme(tema: Tema, cor: CorTema, fonte: TamanhoFonte = TamanhoFonte.MEDIA, content: @Composable () -> Unit) {
     val escuro = when (tema) {
         Tema.SISTEMA -> isSystemInDarkTheme()
         Tema.CLARO -> false
         Tema.ESCURO -> true
     }
-    CompositionLocalProvider(LocalCores provides extras(escuro)) {
+    val densidade = LocalDensity.current
+    val comFonte = Density(densidade.density, densidade.fontScale * fonte.escala)
+    CompositionLocalProvider(LocalCores provides extras(escuro), LocalDensity provides comFonte, LocalEscalaFonte provides fonte.escala) {
         MaterialTheme(colorScheme = esquema(cor, escuro), content = content)
     }
 }
+
+/** Escala escolhida em Ajustes → Tamanho das letras (1 = Média). */
+val LocalEscalaFonte = staticCompositionLocalOf { 1f }
 
 fun corDaMateria(cores: CoresExtras, ordem: Int) = cores.disciplinas[(ordem - 1).mod(cores.disciplinas.size)]

@@ -47,7 +47,7 @@ class MainActivity : ComponentActivity() {
         val repo = (application as QuestoesApp).repo
         setContent {
             val ajustes by repo.ajustes.collectAsStateWithLifecycle(initialValue = Ajustes())
-            RevisaTheme(ajustes.tema, ajustes.cor) {
+            RevisaTheme(ajustes.tema, ajustes.cor, ajustes.fonte) {
                 CompositionLocalProvider(LocalRepo provides repo) {
                     AppNavegacao()
                 }

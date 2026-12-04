@@ -9,6 +9,10 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import app.revisaquestoes.ui.theme.LocalEscalaFonte
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -62,6 +66,9 @@ fun AppNavegacao() {
     Scaffold(
         bottomBar = {
             if (abas.any { it.rota == rotaAtual }) {
+                // a barra de abas mantém o tamanho normal: com letras grandes, "Desempenho" não cabe
+                val d = LocalDensity.current
+                CompositionLocalProvider(LocalDensity provides Density(d.density, d.fontScale / LocalEscalaFonte.current)) {
                 NavigationBar {
                     abas.forEach { a ->
                         NavigationBarItem(
@@ -71,6 +78,7 @@ fun AppNavegacao() {
                             label = { Text(a.rotulo, maxLines = 1) },
                         )
                     }
+                }
                 }
             }
         },

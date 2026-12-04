@@ -16,6 +16,11 @@ import kotlinx.serialization.json.Json
 
 enum class Tema(val rotulo: String) { SISTEMA("Seguir o sistema"), CLARO("Claro"), ESCURO("Escuro") }
 
+/** Tamanho das letras do app (multiplica o tamanho de fonte escolhido no Android). */
+enum class TamanhoFonte(val rotulo: String, val escala: Float) {
+    PEQUENA("Pequena", 0.85f), MEDIA("Média", 1f), GRANDE("Grande", 1.15f), EXTRAGRANDE("Extragrande", 1.3f)
+}
+
 enum class CorTema(val rotulo: String) { ROSA("Rosa bebê"), AZUL("Azul bebê"), VERDE("Verde-água"), ROXO("Roxo claro") }
 
 /** Lembrete: horário + dias da semana (1 = segunda ... 7 = domingo). */
@@ -41,6 +46,8 @@ data class Ajustes(
     val lembretes: List<Lembrete> = listOf(Lembrete(1, 19, 0)),
     /** Ordem das questões ao resolver: false = por incidência, true = embaralhadas. */
     val embaralhar: Boolean = false,
+    /** Fica em cada aparelho (o tablet e o celular podem usar tamanhos diferentes). */
+    val fonte: TamanhoFonte = TamanhoFonte.MEDIA,
 ) {
     /** Só estes campos vão para os outros aparelhos (notificações e lembretes ficam em cada um). */
     fun sincronizados(): Map<String, Any> = mapOf(
@@ -71,6 +78,7 @@ class AjustesRepo(private val context: Context) {
     private val kErros = booleanPreferencesKey("avisar_erros")
     private val kLembretes = stringPreferencesKey("lembretes")
     private val kEmbaralhar = booleanPreferencesKey("embaralhar")
+    private val kFonte = stringPreferencesKey("fonte")
     private val kSyncVersao = longPreferencesKey("sync_versao")
     private val kSyncPendente = booleanPreferencesKey("sync_pendente")
 
@@ -104,6 +112,7 @@ class AjustesRepo(private val context: Context) {
             lembretes = p[kLembretes]?.let { runCatching { json.decodeFromString<List<Lembrete>>(it) }.getOrNull() }
                 ?: padrao.lembretes,
             embaralhar = p[kEmbaralhar] ?: padrao.embaralhar,
+            fonte = p[kFonte]?.let { runCatching { TamanhoFonte.valueOf(it) }.getOrNull() } ?: padrao.fonte,
         )
     }
 
@@ -116,6 +125,7 @@ class AjustesRepo(private val context: Context) {
         p[kErros] = a.avisarErros
         p[kLembretes] = json.encodeToString(a.lembretes)
         p[kEmbaralhar] = a.embaralhar
+        p[kFonte] = a.fonte.name
     }
 
     // ---- sincronização
